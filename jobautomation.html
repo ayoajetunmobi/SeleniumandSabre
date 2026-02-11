@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+</head>
+<style>
+      .loader {
+    width: 45px;
+    aspect-ratio: 1;
+    --c:no-repeat linear-gradient(#000 0 0);
+    background: var(--c), var(--c), var(--c);
+    animation: 
+        l18-1 1s infinite,
+        l18-2 1s infinite;
+    }
+    @keyframes l18-1 {
+    0%,100% {background-size:20% 100%}
+    33%,66% {background-size:20% 20%}
+    }
+    @keyframes l18-2 {
+    0%,33%   {background-position: 0    0,50% 50%,100% 100%}
+    66%,100% {background-position: 100% 0,50% 50%,0    100%}
+}
+.loading{
+    display: none;
+}
+
+</style>
+    <body style="height: 100%; overflow: hidden; overflow-y: scroll;">
+        <div class="loading" style="border-radius: 20px; padding: 30px; background-color: white; z-index: 5; width: 50px; height: 50px; position: fixed; top: 40%; left: 50%; border: 1px solid black;">
+        <div class="loader"></div>
+    </div>
+        <div style="display:flex; justify-content: center; width: 100%;">
+            <main>
+               <h3 style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;color:purple; letter-spacing: 1px; font-size: xx-large;"> GET A SUMMARY OF ALL YOUR FAVORITE TOPICS  </h3>
+               <h6 style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; margin: 0px; text-align: center; font-size: x-large;"> Analysed by <span style="color: purple;">AI</span> </h6>
+            
+                <h3 style="font-family: Arial, Helvetica, sans-serif;"> Trending </h3>
+                <div style="display: flex; gap: 10px;flex-wrap: wrap; ">
+                    <div onclick="GeTDataTrend('trending')" style="cursor:pointer; font-family: Arial, Helvetica, sans-serif;font-weight: bolder; letter-spacing: 1px; padding:0px 12px; background-color:rgb(158, 38, 38); color: white; border-radius: 4px;">
+                        <p> Trending </p>
+                    </div>
+                    <div onclick="GeTDataTrend('business')" style="cursor:pointer; font-family: Arial, Helvetica, sans-serif;font-weight: bolder; letter-spacing: 1px; padding:0px 12px; background-color:gray; color: white; border-radius: 4px;">
+                        <p> Business </p>
+                    </div>
+
+                    <div onclick="GeTDataTrend('entertainment')" style="cursor:pointer; font-family: Arial, Helvetica, sans-serif;font-weight: bolder; letter-spacing: 1px; padding:0px 12px; background-color:gray; color: white; border-radius: 4px;">
+                        <p> Entertainment </p>
+                    </div>
+                     <div onclick="GeTDataTrend('health')" style="cursor:pointer; font-family: Arial, Helvetica, sans-serif;font-weight: bolder; letter-spacing: 1px; padding:0px 12px; background-color:gray; color: white; border-radius: 4px;">
+                        <p> Health</p>
+                    </div>
+                    <div onclick="GeTDataTrend('innovation')" style="cursor:pointer; font-family: Arial, Helvetica, sans-serif;font-weight: bolder; letter-spacing: 1px; padding:0px 12px; background-color:gray; color: white; border-radius: 4px;">
+                        <p> Innovation </p>
+                    </div>
+                     <div onclick="GeTDataTrend('news')" style="cursor:pointer; font-family: Arial, Helvetica, sans-serif;font-weight: bolder; letter-spacing: 1px; padding:0px 12px; background-color:gray; color: white; border-radius: 4px;">
+                        <p>News</p>
+                    </div>
+                    <div onclick="GeTDataTrend('politics')" style="cursor:pointer; font-family: Arial, Helvetica, sans-serif;font-weight: bolder; letter-spacing: 1px; padding:0px 12px; background-color:gray; color: white; border-radius: 4px;">
+                        <p> Politics </p>
+                    </div>
+                    <div onclick="GeTDataTrend('travels')" style="cursor:pointer; font-family: Arial, Helvetica, sans-serif;font-weight: bolder; letter-spacing: 1px; padding:0px 12px; background-color:gray; color: white; border-radius: 4px;">
+                        <p> Travels </p>
+                    </div>               
+                </div>
+                <br><br>
+
+               <div>
+                 <h2 style="font-family: Arial, Helvetica, sans-serif;" id="articlename"></h2>
+                 <div id="articles">
+                    
+                </div>
+               </div>
+            </main>
+        </div>
+
+        <div id="mainartcontent" style="display: none; padding:10px;padding-bottom: 90px; position:absolute; top:0px; left: 0%; width: 100%; height: fit-content; min-height: 100%; min-height: 100%; z-index: 2; background-color: white;">
+            <p id="close_div" style="font-size: xx-large; cursor: pointer; z-index: 2;"_div> ← </p>
+            <div style="padding: 30px;">
+                <div id="content_name">
+                   
+                </div>
+                <div id="content_summary">
+
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <h6 style="font-family: Arial, Helvetica, sans-serif; text-align: center;"> &copy; 2024. All rights reserved. </h6>
+        </footer>
+    
+    </body>
+</html>
+
+<script>
+    const articles = document.getElementById("articles");
+    const loading = document.querySelector(".loading")
+    const articlename = document.getElementById("articlename");
+    const conSummary = document.getElementById("content_summary");
+    const conName = document.getElementById("content_name");
+    const mainartcontent = document.getElementById("mainartcontent");
+    const close_div = document.getElementById("close_div");
+
+    let aTitle= "";
+    document.addEventListener("click",(e)=>{
+        if (e.target == close_div){
+             close_div.addEventListener("click",()=>{mainartcontent.style.display="none"})
+        }
+    })
+    
+    async function GeTDataTrend(params) {
+        loading.style.display= "block";
+        let req;
+        if (params === "trending") {
+            req= fetch('http://127.0.0.1:8000/getTrending/trending',{
+                method: 'GET',  
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+        }
+
+        if (params === "news") {
+            req= fetch('http://127.0.0.1:8000/getTrending/news',{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+        }
+        
+        if (params === "business") {
+            req= fetch('http://127.0.0.1:8000/getTrending/business',{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+        }
+
+        if (params === "health") {
+            req= fetch('http://127.0.0.1:8000/getTrending/health',{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+        }
+
+        if (params === "innovation") {
+            req= fetch('http://127.0.0.1:8000/getTrending/innovation',{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+        }
+
+        if (params === "travels") {
+            req= fetch('http://127.0.0.1:8000/getTrending/travels',{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+        }
+
+        if (params === "entertainment") {
+            req= fetch('http://127.0.0.1:8000/getTrending/entertainment',{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+        }
+
+        if (params === "politics") {
+            req= fetch('http://127.0.0.1:8000/getTrending/politics',{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+        }
+
+        const res = await req;
+        const data= await res.json();
+        console.log(data);
+        articles.innerHTML= "";
+
+        data.message.forEach(item => {
+            articles.innerHTML += `
+                <div onclick="GetPost('${item.href}','${item.text}')" style="cursor:pointer; border: 1px solid black; padding-left: 15px; margin-bottom: 10px;">
+                    <h3 data-attr=${item.href} style="font-family: Arial, Helvetica, sans-serif; font-weight: bold;">  ${item.text}  </h3>
+                    <h5 style="font-family: Arial, Helvetica, sans-serif; font-weight: lighter; margin-top: -16px; margin-left: 5px;"></h5>
+                    <h6 style="font-family: Arial, Helvetica, sans-serif; font-weight: lighter; margin-top: -15px; margin-left:80%;"> ${item.time}</h6>
+                </div>
+            `;
+        });
+
+        loading.style.display= "none";
+        articlename.textContent = params;
+    }
+
+    async function GetPost(ahref,title){
+        aTitle=title;
+        let count = 1;
+        const ahref_send = String(ahref).replaceAll('/',"$");
+        loading.style.display= "block";
+        const req= await fetch(`http://127.0.0.1:8000/getPost/${ahref_send}`,{
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+        });
+        const res = await req;
+        const data = await res.json();
+        conName.innerHTML="";
+        conName.innerHTML=`<h1> ${aTitle} </h1>`;
+        conSummary.innerHTML="";
+        conSummary.innerHTML =`<p>${data.message.summary}</p>`;
+        data.message.keypoints.forEach(e=>{
+            conSummary.innerHTML += `
+              <h4>${count} ${e}</h4>
+            `
+            count++
+        })
+        count=1;
+        console.log(data);
+        mainartcontent.style.display="block";
+        loading.style.display= "none";
+    }
+    
+</script>

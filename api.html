@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+</head>
+<style>
+    /* HTML: <div class="loader"></div> */
+    .loader {
+    width: 45px;
+    aspect-ratio: 1;
+    --c:no-repeat linear-gradient(#000 0 0);
+    background: var(--c), var(--c), var(--c);
+    animation: 
+        l18-1 1s infinite,
+        l18-2 1s infinite;
+    }
+    @keyframes l18-1 {
+    0%,100% {background-size:20% 100%}
+    33%,66% {background-size:20% 20%}
+    }
+    @keyframes l18-2 {
+    0%,33%   {background-position: 0    0,50% 50%,100% 100%}
+    66%,100% {background-position: 100% 0,50% 50%,0    100%}
+}
+.loading{
+    display: none;
+}
+</style>
+<body style="width: 100%; overflow-x: hidden;"> 
+    <div class="loading" style="border-radius: 20px; padding: 30px; background-color: white; z-index: 5; width: 50px; height: 50px; position: fixed; top: 40%; left: 50%; border: 1px solid black;">
+        <div class="loader"></div>
+    </div>
+    <div style="position: absolute; display:flex; top: 0%; left: 0%; justify-content: center; align-items: center; height: 600px; width: 100%;">
+        <img src="jumbo-jet-flying-sky.jpg" style="width: 100%; height: 100%; position: absolute; z-index: -1;" alt="">
+        <div style="width: 100%;">
+            
+            <div id="homeform" style="display: block;">
+                <form onsubmit="Submit(event)" style="width: 100%;display: flex; height: 70px; justify-content: center;">
+                    <input onkeyup="populate()" style="border: none; width:50%; height:50px; text-align: center; border-radius: 10px; outline: none;"  type="text" id="Input" placeholder="search hotel by city">
+                    <i onclick="Submit(event)" style="background-color: white; height: 42px; width: 50px; font-size: xx-large; border-radius: 10px; cursor: pointer; padding-top:10px; margin-left: -25px; border: none;" class="fa solid fa-search"></i>
+                </form>
+            </div>
+
+            <div id="carforms" style="display: none; height: 300px; margin-left: 25%;">
+                <form onsubmit="Submit_cars(event)" style="width: 100%;display: flex; height: 70px; justify-content: center;">
+                    <div>
+                        <label style="font-size: larger; font-family: Arial, Helvetica, sans-serif;" for="photel"> pickup hotel </label>
+                        <br>
+                        <select style="height:50px;width: 50%;"  name="photel" id="photel" >
+                            <option value="MDT"> Harrisburg (PA) - Harrisburg International, USA </option>
+                            <option value="TPA"> Tampa - International (FL), USA </option>
+                            <option value="DCA"> Washington DC - Baltimore Washington International, USA </option>
+                            <option value="ADQ"> Kodiak (AK), USA </option>
+                        </select>
+                        <input style="margin-bottom: 4px; border: none; width:50%; height:50px; text-align: center; border-radius: 10px; outline: none;"  type="text" id="pdate" placeholder="Pick Up Date 2026/01/31">
+                        <input style="border: none; width:50%; height:50px; text-align: center; border-radius: 10px; outline: none;"  type="text" id="rdate" placeholder="return date 2026/03/23">
+                        <br>
+                        <i onclick="Submit_cars(event)" style="background-color: white; height: 42px; width: 50px; font-size: xx-large; border-radius: 10px; cursor: pointer; padding:12px 0px 0px 12px; border: none; margin-top: 4px;" class="fa solid fa-search"></i>
+                    </div>
+                </form>
+
+            </div>
+
+            <div style="display: flex;gap: 30px; justify-content: center;">
+                <div class="category-class" style="width: 70px; height: 70px; border-radius: 20px; background-color: rgba(177, 109, 8, 0.836);">
+                    <i class="fa solid fa-plane" style="font-size: xx-large; margin-left: 18px; margin-top: 14px; color: wheat;"></i>
+                    <p style="margin-top: -4px; margin-left: 10px; color: white;"> flights </p>
+                </div>
+                <div class="category-class home" style="border: 2px solid green; width: 70px; height: 70px; border-radius: 20px; background-color: rgba(177, 109, 8, 0.836);">
+                    <i class="fa solid fa-home" style="font-size: xx-large; margin-left: 18px; margin-top: 14px; color: wheat;"></i>
+                    <p style="margin-top: -4px; margin-left: 13px; color: white;"> home </p>
+                </div>
+                <div class="category-class" style="width: 70px; height: 70px; border-radius: 20px; background-color:  rgba(177, 109, 8, 0.836);;">
+                    <i class="fa solid fa-calendar" style="font-size: xx-large; margin-left: 18px; margin-top: 12px; color: wheat;"></i>
+                    <p style="margin-top: -4px; margin-left: 13px; color: white;"> dates </p>
+                </div>
+                <div class="category-class cars" style="width: 70px; height: 70px; border-radius: 20px; background-color:  rgba(177, 109, 8, 0.836);;">
+                    <i class="fa solid fa-car" style="font-size: xx-large; margin-left: 18px; margin-top: 12px; color: wheat;"></i>
+                    <p style="margin-top: -4px; margin-left: 19px; color: white;"> cars </p>
+                </div>
+            </div>
+        </div>
+        <div id="InputDiv" style="position: absolute; top: 340px; background-color: white; width: 50%;">             
+        </div>
+    </div>
+    <div style="position: relative; top: 600px;width: 100%; display: flex; justify-content: center; margin-top: 20px;">
+        <div id="hotel_info" style="width: 90%;">
+        </div>
+    </div>
+</body>
+
+<script>
+    const category = [...document.getElementsByClassName("category-class")];
+    const query = "Los Angeles";
+    const hotel_info = document.getElementById("hotel_info");
+    const loading = document.querySelector(".loading")
+    const carforms = document.getElementById("carforms");
+    const homeform = document.getElementById("homeform");
+    let form_controller =1;
+   
+
+    category.forEach((e)=>{
+        e.addEventListener("click",(j)=>{
+            category.forEach(d=> d.style.border="none")
+            e.style.border="2px solid green"
+            if(e.classList.contains("home")){
+                homeform.style.display="block";
+                carforms.style.display="none";
+            }
+            if(e.classList.contains("cars")){
+                homeform.style.display="none";
+                carforms.style.display="block";
+            }
+           
+        })
+    })
+
+    async function api(query){
+        let stringsz= "V1:716035:WD4H:AA";
+        let userId = btoa(stringsz);
+        let pass = btoa("WS90WS90");
+        let concat_psswd= userId+":"+pass;
+        let final_token = btoa(concat_psswd)
+  
+        console.log(final_token)
+        const get_= fetch("https://api-crt.cert.havail.sabre.com/v2/auth/token", {
+            method: "POST",
+            headers: {
+                'Accept': '*/*',
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Authorization': 'Basic ' + final_token
+            },
+            body:new URLSearchParams({
+                'grant_type': 'client_credentials'
+            })
+        })
+        
+        const response = await get_;
+        if(response.ok){
+            console.log("response okay")
+            data= await searchList(response,query)
+            return data
+        }
+    }
+
+    async function populate() {
+        let myInput;
+        if(String(document.getElementById("Input").value).length > 2){
+            myInput = document.getElementById("Input");
+        }else if(String(document.getElementById("pcity").value).length > 2 & form_controller == 1){
+            myInput = document.getElementById("pcity");
+        }else{
+            myInput= document.getElementById("rcity");
+        }
+         
+        let inputDiv = document.getElementById("InputDiv");
+        inputDiv.innerHTML =``
+        console.log(myInput.value)
+        let getDAta= await api(myInput.value);
+        console.log(getDAta,"data gotten")
+        if (getDAta.length > 1){
+            getDAta.forEach(element => {
+                inputDiv.innerHTML +=`
+                     <p style="cursor:pointer;text-align:center; border: 1px solid black; width:100%;letter-spacing: 1px;" onclick="changeInput(this)">
+                        city:${element.city}, country:${element.country}
+                     </p>
+                `
+            });     
+        }
+    } 
+
+    async function Submit_cars(e){
+        e.preventDefault()
+        hotel_info.innerHTML="";
+        let pdate = String(document.getElementById("pdate").value).trim();
+        let rdate = String(document.getElementById("rdate").value).trim();
+        let photel = document.getElementById("photel").value;
+
+        loading.style.display="block"
+        let query={
+            iatacode:photel,
+            pickdate:pdate,
+            recdate:rdate
+        }
+        
+        const req = await fetch("http://127.0.0.1:8000/getcars",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify(
+                 query
+            )
+        })
+
+        const res = await req;
+        const data = await res.json();
+        const data_gotten = JSON.parse(data);
+        const array_list = data_gotten["soap-env:Envelope"]["soap-env:Body"]["ns28:GetVehAvailRS"]["ns28:VehAvailInfos"]["ns28:VehAvailInfo"];
+        console.log(data_gotten["soap-env:Envelope"]["soap-env:Body"]["ns28:GetVehAvailRS"]["ns28:VehAvailInfos"]["ns28:VehAvailInfo"]);
+        let bans;
+        array_list.forEach(((array_list)=>{
+            hotel_info.innerHTML  +=`
+                <div>
+                   <img style="width:100px; height:100px" src="${array_list["ns28:Vendor"]["@Logo"]}" alt="no image" />
+                   <p style="margin-top: -5px">${array_list["ns28:Vendor"]["@Name"]} (${array_list["ns28:Vendor"]["@Code"]})  </p>
+                </div>
+                <img style="width:500px; height:300px" src=${array_list["ns28:ConvertedVehRentalRate"]["ns28:Vehicle"]["ns28:Images"]==null ? "backup.png" : array_list["ns28:ConvertedVehRentalRate"]["ns28:Vehicle"]["ns28:Images"]["ns28:Image"]["@Url"]} alt='no image to display' />
+                <h4> pickup / return location : ${array_list["ns28:PickUpLocation"]["@LocationCode"]} </h4>
+                <h3>${array_list["ns28:ConvertedVehRentalRate"]["ns28:Vehicle"]["@VehMakeAndModel"]}</h3>
+                <p> number of doors: ${array_list["ns28:ConvertedVehRentalRate"]["ns28:Vehicle"]["@VehNumOfDoors"]} </p>
+                <h4> bagging details</h4>
+                <div>
+                   ${array_list["ns28:ConvertedVehRentalRate"]["ns28:Vehicle"]["ns28:SeatBeltsAndBagsInfo"] == undefined || array_list["ns28:ConvertedVehRentalRate"]["ns28:Vehicle"]["ns28:SeatBeltsAndBagsInfo"]['ns28:BagsInfo'] == null ? [] : adddata(array_list["ns28:ConvertedVehRentalRate"]["ns28:Vehicle"]["ns28:SeatBeltsAndBagsInfo"]["ns28:BagsInfo"]["ns28:Bags"])}
+                </div>
+                <div>
+                    ${adddata2(array_list["ns28:ConvertedVehRentalRate"]["ns28:VehicleCharges"]["ns28:VehicleCharge"])}
+                </div>
+            `
+        }))
+        loading.style.display="none"
+    }
+    function adddata2(list_traverse){
+        let bans;
+        if (list_traverse && list_traverse.length > 0){
+            list_traverse.forEach(e=>{
+            bans+= `<h4>${e["@ChargeType"]}</h4>
+                    <h5> $ ${e["@Amount"]}</h5> 
+            `             
+           })
+        }
+        return bans
+    }
+    function adddata(list_traverse){
+        let bans;
+        if (list_traverse && list_traverse.length > 0){
+            list_traverse.forEach((e)=>{
+            bans +=`
+                <p>size:${e["@Size"]}  quantity:${e["@Quantity"]}</p>
+            `
+            })
+        }
+       
+        return bans;
+    }
+  
+  
+    async function changeInput(e) {
+        let myInput;
+        if(String(document.getElementById("Input").value).length > 2){
+            myInput = document.getElementById("Input");
+        }else if(String(document.getElementById("pcity").value).length > 2 & form_controller ==1){
+            myInput = document.getElementById("pcity");
+            form_controller=0;
+        }else{
+            myInput= document.getElementById("rcity");
+            form_controller = 1;
+        }
+        let data_insert = e.innerHTML;
+        myInput.value = data_insert.toString().trim();  
+        let inputDiv = document.getElementById("InputDiv");
+        inputDiv.innerHTML =``
+    }
+
+    function Submit(e) {
+        e.preventDefault()
+        hotel_info.innerHTML=""
+        loading.style.display="block"
+        let [ a, b] = document.getElementById("Input").value.toString().split(",");
+        let [z,city] = a.split(":")
+        let [x,country] = b.split(":")
+
+        let payload={
+            city:city,
+            country:country
+        }
+       
+        const request = fetch("http://127.0.0.1:8000/getHotels", {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify(
+                 payload
+            )
+        }).then(response=> response.json())
+        .then(data=>{
+            loading.style.display="none";
+            try{
+            if(data){
+                    json_data=JSON.parse(data)
+                    console.log(json_data["soap-env:Envelope"]["soap-env:Body"]["ns21:GetHotelAvailRS"]["ns21:HotelAvailInfos"]["ns21:HotelAvailInfo"])
+                    // searchDisplay.classList.toggle("searchDisplay")
+                    airflight_data=json_data["soap-env:Envelope"]["soap-env:Body"]["ns21:GetHotelAvailRS"]["ns21:HotelAvailInfos"]["ns21:HotelAvailInfo"]
+                    console.log(airflight_data[0]["ns21:HotelInfo"]["ns21:Amenities"]["ns21:Amenity"][0]["@Description"])
+
+                    airflight_data.forEach((hotel)=>{
+                    hotel_info.innerHTML  += `
+                        <div style="margin-bottom:10px; width: 70%; border: 0.50px solid black; padding: 10px; border-radius: 5px;">
+                        <div style="display: flex; gap: 20px;">
+                            <img style="width: 50px; height: 50px;" src="${hotel["ns21:HotelInfo"]["@Logo"]}" alt="">
+                                <div>
+                                    <h3> ${hotel["ns21:HotelInfo"]["@HotelName"]}  <span> ${hotel["ns21:HotelInfo"]["@SabreRating"]} </span> </h3>
+                                    <h5 style="color: white; background-color: blue; padding: 5px; border-radius: 12px;">HighestNightlyRate: $ ${hotel["ns21:HotelRateInfo"]["ns21:RateInfos"]["ns21:ConvertedRateInfo"]["@HighestNightlyRate"]} </h5>  
+                                </div>
+                            
+                        </div>
+                        <div>
+                                <p style="font-size: smaller;"> Adresss: <span> ${hotel["ns21:HotelInfo"]["ns21:LocationInfo"]["ns21:Address"]["ns21:AddressLine1"]}</span></p>
+                                <p style="font-size: smaller;"> City Name: <span> ${hotel["ns21:HotelInfo"]["ns21:LocationInfo"]["ns21:Address"]["ns21:CityName"]["#text"]}</span> <span style="color: rgb(139, 139, 110);">${hotel["ns21:HotelInfo"]["ns21:LocationInfo"]["ns21:Address"]["ns21:CountryName"]["#text"]} </span></p>
+                                <p style="font-size: smaller;"> Contact: <span> ${hotel["ns21:HotelInfo"]["ns21:LocationInfo"]["ns21:Contact"]["@Phone"]}</span></p>
+                        </div>
+                            
+                    </div>
+                    <div id="${hotel["ns21:HotelInfo"]["@SabreHotelCode"]}">  
+                    </div>
+                  `
+                })
+                hotel_info.scrollIntoView({
+                    behavior:"smooth",block:"start"
+                 })
+
+                airflight_data.forEach((hotel)=>{
+                    getHotelImgs(hotel["ns21:HotelInfo"]["@SabreHotelCode"])
+                })
+                    
+            }
+            }catch(err){
+                console.log(err)
+            }
+
+        })
+       
+        document.getElementById("Input").value=""
+    }
+
+    async function searchList(token,query){
+        const tokenData = await token.json();
+        console.log(await tokenData.access_token)
+        const search= fetch(`https://api.cert.platform.sabre.com/v2/geo/autocomplete?query=${query}&category=CITY&limit=5&clientId=WD4H`, {
+            method: "GET",
+            headers: {
+                'Accept': '*/*',
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer '+ await tokenData.access_token
+            },
+        })
+
+        const searchResponse = await search;
+         console.log("reciv---")
+        if(searchResponse.ok){
+            let reciv = await searchResponse.json()
+            console.log(reciv)
+            return reciv["grouped"]["category:CITY"]["doclist"]["docs"]
+        }
+    }
+    
+    function getHotelImgs(code) {
+      let imgDiv = document.getElementById(String(code))
+      const req = fetch(`http://127.0.0.1:8000/getHotelsImg/${String(code)}`,{method:"GET",headers:{'content-Type':'application/json'}})
+      .then(response=>response.json())
+      .then(data => {
+            let images = JSON.parse(data)
+            let myimg = images["soap-env:Envelope"]["soap-env:Body"]["ns7:GetHotelMediaRS"]["ns7:HotelMediaInfos"]["ns7:HotelMediaInfo"]["ns7:MediaItems"]["ns7:MediaItem"]["ns7:ImageItems"]["ns7:Image"]["@Url"]  
+            console.log( images["soap-env:Envelope"]["soap-env:Body"]["ns7:GetHotelMediaRS"]["ns7:HotelMediaInfos"]["ns7:HotelMediaInfo"]["ns7:MediaItems"]["ns7:MediaItem"]["ns7:ImageItems"])
+            imgDiv.innerHTML = `<img style="width:100px;height:100px" src=${myimg} alt="none" />`
+      })  
+    }
+
+</script>
+</html>
