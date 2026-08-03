@@ -149,20 +149,6 @@ To execute the automated test suite with real-time assertions:
 ```bash
    run the test as a script
 ```
-
----
-
-## 📡 API Reference Overview
-
-| Endpoint | Method | Description |
-| :--- | :--- | :--- |
-| `GET /` | `GET` | Renders the HTML/JS Frontend Dashboard |
-| `POST /api/scrape` | `POST` | Accepts a target blog URL; executes Selenium/BS4 extraction |
-| `POST /api/summarize` | `POST` | Sends scraped content to Ollama for local AI summary generation |
-| `GET /api/tests/run` | `GET` | Triggers automated testing suite and streams results |
-| `GET /api/health` | `GET` | Health check endpoint monitoring local Ollama status & driver readiness |
-
-
 ---
 
 ## 🔗 Repository Information
