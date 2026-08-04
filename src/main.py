@@ -61,7 +61,7 @@ async def main(payload:BaseUser):
                         <eb:To>
                                 <eb:PartyId>SWS</eb:PartyId>
                         </eb:To>
-                        <eb:CPAId>WD4H</eb:CPAId>
+                        <eb:CPAId></eb:CPAId>
                         <eb:ConversationId>1234</eb:ConversationId>
                         <eb:Service>Session</eb:Service>
                         <eb:Action>TokenCreateRQ</eb:Action>
@@ -72,9 +72,9 @@ async def main(payload:BaseUser):
                 </eb:MessageHeader>
                 <wsse:Security xmlns:wsse="http://schemas.xmlsoap.org/ws/2002/12/secext">
                         <wsse:UsernameToken> 
-                                <wsse:Username>716035</wsse:Username>
-                                <wsse:Password>WS90WS90</wsse:Password>
-                                <Organization>WD4H</Organization>
+                                <wsse:Username></wsse:Username>
+                                <wsse:Password></wsse:Password>
+                                <Organization></Organization>
                                 <Domain>AA</Domain>
                         </wsse:UsernameToken>
                 </wsse:Security>
@@ -113,7 +113,7 @@ async def main(payload:BaseUser):
             <eb:To>
                 <eb:PartyId>webservices.sabre.com</eb:PartyId>
             </eb:To>
-            <eb:CPAId>WD4H</eb:CPAId>
+            <eb:CPAId>H</eb:CPAId>
             <eb:ConversationId>1234</eb:ConversationId>
             <eb:Action>GetHotelAvailRQ</eb:Action>
             <eb:MessageData>
@@ -201,7 +201,7 @@ async def main(payload:BaseHotel):
                         <eb:To>
                                 <eb:PartyId>SWS</eb:PartyId>
                         </eb:To>
-                        <eb:CPAId>WD4H</eb:CPAId>
+                        <eb:CPAId></eb:CPAId>
                         <eb:ConversationId>1234</eb:ConversationId>
                         <eb:Service>Session</eb:Service>
                         <eb:Action>TokenCreateRQ</eb:Action>
@@ -212,10 +212,10 @@ async def main(payload:BaseHotel):
                 </eb:MessageHeader>
                 <wsse:Security xmlns:wsse="http://schemas.xmlsoap.org/ws/2002/12/secext">
                         <wsse:UsernameToken> 
-                                <wsse:Username>716035</wsse:Username>
-                                <wsse:Password>WS90WS90</wsse:Password>
-                                <Organization>WD4H</Organization>
-                                <Domain>AA</Domain>
+                                <wsse:Username>7</wsse:Username>
+                                <wsse:Password>0</wsse:Password>
+                                <Organization></Organization>
+                                <Domain></Domain>
                         </wsse:UsernameToken>
                 </wsse:Security>
         </SOAP-ENV:Header>
@@ -253,7 +253,7 @@ async def main(payload:BaseHotel):
             <eb:To>
                 <eb:PartyId>webservices.sabre.com</eb:PartyId>
             </eb:To>
-            <eb:CPAId>WD4H</eb:CPAId>
+            <eb:CPAId></eb:CPAId>
             <eb:ConversationId>1234</eb:ConversationId>
             <eb:Action>GetHotelAvailRQ</eb:Action>
             <eb:MessageData>
@@ -350,9 +350,9 @@ async def getHotelImgs(code:str):
                 </eb:MessageHeader>
                 <wsse:Security xmlns:wsse="http://schemas.xmlsoap.org/ws/2002/12/secext">
                         <wsse:UsernameToken> 
-                                <wsse:Username>716035</wsse:Username>
-                                <wsse:Password>WS90WS90</wsse:Password>
-                                <Organization>WD4H</Organization>
+                                <wsse:Username>7</wsse:Username>
+                                <wsse:Password></wsse:Password>
+                                <Organization>W</Organization>
                                 <Domain>AA</Domain>
                         </wsse:UsernameToken>
                 </wsse:Security>
@@ -570,8 +570,8 @@ async def getcars(query:cars_search):
                 <mes:To>
                     <mes:PartyId>WEB</mes:PartyId>
                 </mes:To>
-                <mes:CPAId>WD4H</mes:CPAId>
-                <mes:ConversationId>123456789</mes:ConversationId>
+                <mes:CPAId></mes:CPAId>
+                <mes:ConversationId>12345</mes:ConversationId>
                 <mes:Service mes:type="?">Session</mes:Service>
                 <mes:Action>GetVehAvailRQ</mes:Action>
                 <mes:MessageData>
